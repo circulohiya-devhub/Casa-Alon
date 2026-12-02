@@ -35,6 +35,9 @@ app = FastAPI(title="Casa Alon Messenger worker")
 DONE_SECONDS = 2 * 86400
 USER_LOCK_SECONDS = 240   # one message at a time per guest
 WAIT_FOR_TURN_SECONDS = 120
+AI_NOTICE = ("Hi! I'm Ask Alon, Casa Alon's AI assistant. Replies may contain mistakes, and our team "
+             "confirms all bookings. Type \"person\" anytime to reach our staff. Privacy: "
+             + (booking.public_base_url() or "https://casa-alon.vercel.app") + "/privacy")
 SORRY = ("Sorry, I'm having trouble answering right now. A staff member will reply here soon, "
          "or you can call our front desk at " + booking.FRONT_DESK + ".")
 
@@ -133,7 +136,12 @@ async def work(request: Request):
             fb.pause(psid, "the bot could not answer")
             return {"status": "failed, handed to staff"}
 
-        sent = fb.send_text(psid, result["answer"])
+        reply = result["answer"]
+        # Tell each guest once that they're talking to an AI (repeated after a
+        # week of silence), as the website chat and email replies already do.
+        if r.set(f"casaalon:fb_disclosed:{psid}", "1", nx=True, ex=7 * 86400):
+            reply = AI_NOTICE + "\n\n" + reply
+        sent = fb.send_text(psid, reply)
         log.info("Reply to %s %s%s", psid, "sent" if sent else "FAILED to send (see the error above)",
                  ", handed off to staff" if result["handoff"] else "")
         r.set(done_key, "answered" if sent else "send failed", ex=DONE_SECONDS)
