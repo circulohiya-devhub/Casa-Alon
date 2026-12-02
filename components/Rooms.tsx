@@ -1,56 +1,84 @@
+"use client";
+
 import Image from "next/image";
 import { PHOTOS, type Photo } from "./photos";
 
+// The room types bookable in StayGrid (Hotelogix), so the page uses the same
+// names the chat assistant quotes. Guest limits are each room's maximum in the
+// StayGrid tariff. Rates are live and vary by date, guests and rate plan, so
+// they aren't printed here: the button asks the chat assistant instead.
+//
+// Descriptions are placeholder copy, kept to what the hotel information says
+// (bed setups, accessible and connecting Deluxe Rooms); replace them with the
+// property's real room details. Photos are placeholders too (photos.ts).
+//
+// Left out: "Regular Garage", a parking item in StayGrid rather than a room.
+
 type Room = {
   name: string;
-  size: string;
-  sleeps: string;
-  rate: string;
+  maxGuests: number;
   description: string;
   photo: Photo;
 };
 
 const ROOMS: Room[] = [
   {
-    name: "Tide Room",
-    size: "22 sqm",
-    sleeps: "2 guests",
-    rate: "from ₱4,800/night",
+    name: "Deluxe Room",
+    maxGuests: 3,
     description:
-      "A garden-facing studio with a queen bed, a reading corner, and shutters that stay open most of the day. The quietest rooms in the house.",
-    photo: PHOTOS.tideRoom,
+      "Our classic room, with one king bed or two twin beds (tell us which when you book). Accessible Deluxe Rooms on the ground floor and connecting pairs are available on request.",
+    photo: PHOTOS.deluxeRoom,
   },
   {
-    name: "Horizon Room",
-    size: "30 sqm",
-    sleeps: "2–3 guests",
-    rate: "from ₱6,900/night",
+    name: "One Bedroom",
+    maxGuests: 4,
     description:
-      "Second floor, sea-facing, with a private balcony and a daybed for the afternoon nap you didn't plan on taking. Best light in the house.",
-    photo: PHOTOS.horizonRoom,
+      "A separate bedroom plus a living area to spread out in. Room for a couple who like space, or a small family.",
+    photo: PHOTOS.oneBedroom,
   },
   {
-    name: "Driftwood Loft",
-    size: "45 sqm",
-    sleeps: "4 guests",
-    rate: "from ₱9,500/night",
+    name: "Two Bedroom",
+    maxGuests: 6,
     description:
-      "A two-level suite with a private terrace and a soaking tub built into reclaimed wood. For the trip you're not telling anyone the real price of.",
-    photo: PHOTOS.driftwoodLoft,
+      "Two bedrooms under one door, so families and friends travelling together can share a stay without sharing a room.",
+    photo: PHOTOS.twoBedroom,
+  },
+  {
+    name: "Three Bedroom",
+    maxGuests: 8,
+    description:
+      "Our largest unit, with three bedrooms and room for the whole group to gather in between days out.",
+    photo: PHOTOS.threeBedroom,
+  },
+  {
+    name: "Penthouse Suite",
+    maxGuests: 6,
+    description:
+      "Our top-floor suite, for the trip that calls for a little more: more space, more light, and a view to come home to.",
+    photo: PHOTOS.penthouseSuite,
   },
 ];
+
+function askRate(room: string) {
+  const chat = (window as unknown as { CasaAlonChat?: { ask: (text: string) => void } }).CasaAlonChat;
+  if (chat) {
+    chat.ask(`How much is the ${room} for `);
+  } else {
+    document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
+  }
+}
 
 export default function Rooms() {
   return (
     <section id="stay" className="bg-foam px-6 py-24 md:px-10">
       <div className="mx-auto max-w-6xl">
         <h2 className="max-w-measure font-display text-4xl text-ink md:text-5xl">
-          Nine rooms, three moods
+          Rooms and suites
         </h2>
         <p className="mt-4 max-w-measure text-ink/70">
-          Every room looks out on something — a garden, the water, or both.
-          Rates are per night, run high in dry season, and always include
-          breakfast.
+          From a room for two to a three-bedroom unit for eight. Rates depend on
+          your dates and how many are staying, so ask Alon, our assistant, for
+          live rates and availability.
         </p>
 
         <div className="mt-16 space-y-16">
@@ -71,16 +99,16 @@ export default function Rooms() {
                 />
               </div>
               <div>
-                <h3 className="font-display text-2xl text-tide md:text-3xl">
-                  {room.name}
-                </h3>
-                <p className="mt-2 text-sm text-ink/60">
-                  {room.size}, {room.sleeps}
-                  <span className="block">{room.rate}</span>
-                </p>
-                <p className="mt-4 max-w-measure text-ink/80">
-                  {room.description}
-                </p>
+                <h3 className="font-display text-2xl text-tide md:text-3xl">{room.name}</h3>
+                <p className="mt-2 text-sm text-ink/60">Up to {room.maxGuests} guests</p>
+                <p className="mt-4 max-w-measure text-ink/80">{room.description}</p>
+                <button
+                  type="button"
+                  onClick={() => askRate(room.name)}
+                  className="mt-6 rounded-full border border-tide/30 px-5 py-2 text-sm text-tide transition-colors hover:border-tide hover:bg-tide hover:text-foam"
+                >
+                  Check live rates
+                </button>
               </div>
             </div>
           ))}

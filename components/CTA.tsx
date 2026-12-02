@@ -3,7 +3,7 @@ export default function CTA() {
     <section id="book" className="bg-sand px-6 py-28 md:px-10">
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="font-display text-4xl text-ink md:text-5xl">
-          Nine rooms. Book direct, pay less than the OTAs.
+          Book direct, pay less than the OTAs.
         </h2>
         <p className="mx-auto mt-5 max-w-measure text-ink/70">
           Email or call us directly and we&rsquo;ll hold the room ourselves —

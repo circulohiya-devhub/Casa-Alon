@@ -13,7 +13,7 @@ export default function Philosophy() {
           </p>
           <p>
             Casa Alon isn&rsquo;t a resort with a schedule of activities.
-            It&rsquo;s nine rooms, a kitchen that&rsquo;s always a little
+            It&rsquo;s rooms and suites, a kitchen that&rsquo;s always a little
             warm, a bar that opens when the sun gets low, and enough quiet
             that you can hear yourself think for the first time in a while.
             Work from the coworking nook if you brought your laptop. Don&rsquo;t,

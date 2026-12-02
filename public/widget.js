@@ -27,6 +27,7 @@
     phone: d.phone || "",
     color: d.color || "#1F3A3D",
     accent: d.accent || "#C9962C",
+    privacyUrl: d.privacyUrl || "/privacy",
     greeting:
       d.greeting ||
       "Hi! Ask me about rooms, rates, promos, and hotel policies. I'll answer from our latest hotel information.",
@@ -167,6 +168,7 @@
     .send:disabled { opacity: .45; cursor: default; }
     .send svg { width: 18px; height: 18px; }
     .foot { font-size: 11.5px; color: var(--muted); text-align: center; padding: 0 12px 10px; flex: none; }
+    .foot a { color: var(--brand); }
 
     @media (max-width: 480px) {
       .panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; }
@@ -213,7 +215,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
         </button>
       </form>
-      <div class="foot">Automated replies. Our front desk confirms all bookings.</div>
+      <div class="foot">AI assistant: replies may contain mistakes, and our front desk confirms all bookings. <a class="privacy-link" target="_blank" rel="noopener">How we use your information</a></div>
     </section>
   </div>`;
 
@@ -221,6 +223,7 @@
   const launcher = $(".launcher");
   const panel = $(".panel");
   const log = $(".log");
+  $(".privacy-link").href = cfg.privacyUrl; // set via the DOM, not HTML, so the attribute can't inject markup
   const chips = $(".chips");
   const form = $("form");
   const input = $("textarea");
@@ -363,6 +366,20 @@
   }
 
   launcher.addEventListener("click", () => (panel.hidden ? open() : close()));
+
+  // Lets buttons on the page open the chat with a question started for the
+  // guest, e.g. CasaAlonChat.ask("How much is the Deluxe Room for "). The text
+  // is only filled in, not sent, so the guest can add their dates first.
+  window.CasaAlonChat = {
+    open,
+    ask(text) {
+      open();
+      input.value = String(text || "").slice(0, 1000);
+      autosize();
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    },
+  };
   $(".close").addEventListener("click", close);
   $(".restart").addEventListener("click", () => {
     session = newId();

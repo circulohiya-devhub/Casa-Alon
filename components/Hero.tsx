@@ -57,7 +57,7 @@ export default function Hero() {
           Leave when you&rsquo;re ready.
         </h1>
         <p className="mt-6 max-w-measure text-lg text-foam/80">
-          Casa Alon is a nine-room house on Palawan&rsquo;s coast, built
+          Casa Alon is a boutique hotel on Palawan&rsquo;s coast, built
           around the idea that you&rsquo;re only here once — so there&rsquo;s
           no itinerary, no rush, and nowhere you have to be.
         </p>

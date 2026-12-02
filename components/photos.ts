@@ -21,23 +21,35 @@ export const PHOTOS = {
     credit: "Michael Maga-ao",
     page: "https://unsplash.com/photos/3qhvbUj47mQ",
   },
-  tideRoom: {
+  deluxeRoom: {
     src: unsplash("photo-1702255489644-392758161f1f"),
-    alt: "A quiet hotel room with a bed, an armchair and a window",
+    alt: "A hotel room with a bed, an armchair and a window",
     credit: "Wes Hicks",
     page: "https://unsplash.com/photos/T6WRDVQBn8M",
   },
-  horizonRoom: {
+  oneBedroom: {
+    src: unsplash("photo-1616137356540-b13b2a04a507"),
+    alt: "A bright living room with a white sofa and a large glass window",
+    credit: "Spacejoy",
+    page: "https://unsplash.com/photos/4YGsYQf7DNQ",
+  },
+  twoBedroom: {
+    src: unsplash("photo-1680210851458-b7dc5685e06e"),
+    alt: "A bedroom with two beds and a couch",
+    credit: "Juliana Morales Ramírez",
+    page: "https://unsplash.com/photos/GmW4hfTX0ns",
+  },
+  threeBedroom: {
+    src: unsplash("photo-1585803114088-cd027272106a"),
+    alt: "A spacious living room with furniture and large windows",
+    credit: "Benjamin Hershey",
+    page: "https://unsplash.com/photos/7vYn0kIq4Kw",
+  },
+  penthouseSuite: {
     src: unsplash("photo-1729606188713-814d1b7bf893"),
     alt: "A bedroom opening onto a balcony with a view of the water",
     credit: "Antonio Araujo",
     page: "https://unsplash.com/photos/mbOoyHwNsWU",
-  },
-  driftwoodLoft: {
-    src: unsplash("photo-1696522627202-4b9a36078087"),
-    alt: "Breakfast fruit on a table on a terrace overlooking the sea at sunrise",
-    credit: "Altınay Dinç",
-    page: "https://unsplash.com/photos/8NR6riMfTGE",
   },
   pool: {
     src: unsplash("photo-1678434701613-384d4f9d7587"),
