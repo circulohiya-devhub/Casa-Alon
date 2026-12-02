@@ -51,10 +51,26 @@ def _rate_allow(r, psid: str) -> bool:
         return True
 
 
+@app.get("/api/messenger_worker")
+@app.get("/messenger_worker")
+def status():
+    """Open in a browser to check the Messenger settings (no secrets are shown)."""
+    r = memory._redis()
+    return {
+        "FB_PAGE_ACCESS_TOKEN set": bool(fb.PAGE_ACCESS_TOKEN),
+        "FB_APP_SECRET set": bool(fb.APP_SECRET),
+        "FB_VERIFY_TOKEN set": bool(fb.VERIFY_TOKEN),
+        "Redis connected": bool(r),
+        "QStash queue": "on" if fb.QSTASH_TOKEN else "off (direct hand-off)",
+        "worker address": f"{booking.public_base_url() or '(PUBLIC_BASE_URL missing)'}/api/messenger_worker",
+    }
+
+
 @app.post("/api/messenger_worker")
 @app.post("/messenger_worker")
 async def work(request: Request):
     if not fb.configured():
+        log.error("Messenger is not set up: check FB_PAGE_ACCESS_TOKEN, FB_APP_SECRET and FB_VERIFY_TOKEN")
         raise HTTPException(status_code=503, detail="Messenger is not set up")
     try:
         job = json.loads(await request.body())
@@ -62,16 +78,20 @@ async def work(request: Request):
     except (ValueError, KeyError, TypeError):
         raise HTTPException(status_code=400, detail="Invalid job")
     if not hmac.compare_digest(request.headers.get("x-worker-key", ""), fb.worker_key(mid)):
+        log.warning("Rejected a worker call with the wrong key")
         raise HTTPException(status_code=401, detail="Wrong key")
     if not (fb.PSID_PATTERN.match(psid) and fb.MID_PATTERN.match(mid)):
         raise HTTPException(status_code=400, detail="Invalid ids")
 
     r = memory._redis()
     if not r:
+        log.error("Redis is not connected, so Messenger can't run")
         raise HTTPException(status_code=503, detail="Redis is required for Messenger")
+    log.info("Worker started for message %s from guest %s", mid[-12:], psid)
 
     done_key = f"casaalon:fb_done:{mid}"
     if r.get(done_key):
+        log.info("Message %s was already answered, skipping", mid[-12:])
         return {"status": "already answered"}
     # Claim this message, so a retry or a second delivery doesn't answer it twice.
     if not r.set(f"casaalon:fb_busy:{mid}", "1", nx=True, ex=USER_LOCK_SECONDS):
@@ -89,9 +109,12 @@ async def work(request: Request):
 
     try:
         if fb.is_paused(psid):
+            log.info("Not replying to %s: the bot is paused in this conversation (staff took over "
+                     "or it was handed off). It resumes after %s hours.", psid, fb.STAFF_PAUSE_HOURS)
             r.set(done_key, "paused", ex=DONE_SECONDS)
             return {"status": "paused: staff are handling this conversation"}
         if not _rate_allow(r, psid):
+            log.warning("Not replying to %s: over %s messages this hour", psid, fb.PER_USER_PER_HOUR)
             r.set(done_key, "rate limited", ex=DONE_SECONDS)
             return {"status": "rate limited"}
 
@@ -111,6 +134,8 @@ async def work(request: Request):
             return {"status": "failed, handed to staff"}
 
         sent = fb.send_text(psid, result["answer"])
+        log.info("Reply to %s %s%s", psid, "sent" if sent else "FAILED to send (see the error above)",
+                 ", handed off to staff" if result["handoff"] else "")
         r.set(done_key, "answered" if sent else "send failed", ex=DONE_SECONDS)
         if result["handoff"]:
             fb.pause(psid, "handed off to staff")

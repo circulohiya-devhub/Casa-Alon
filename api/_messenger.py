@@ -116,10 +116,13 @@ def dispatch(job: dict, worker_url: str) -> None:
             log.exception("QStash publish failed for %s, calling the worker directly", job["mid"])
     try:
         # Don't wait for the reply: the worker keeps running after we hang up.
-        requests.post(worker_url, data=body, timeout=(3, 1.5),
-                      headers={"Content-Type": "application/json", "X-Worker-Key": key})
+        resp = requests.post(worker_url, data=body, timeout=(3, 1.5),
+                             headers={"Content-Type": "application/json", "X-Worker-Key": key})
+        # A quick answer means the worker stopped early: say why.
+        log.warning("Worker answered at once for %s: HTTP %s %s", job["mid"][-12:], resp.status_code,
+                    resp.text[:300])
     except requests.ReadTimeout:
-        pass  # expected: the worker is busy writing the answer
+        log.info("Worker started for %s", job["mid"][-12:])  # expected: it's writing the answer
     except requests.RequestException:
         log.exception("Could not start the worker for %s", job["mid"])
 
