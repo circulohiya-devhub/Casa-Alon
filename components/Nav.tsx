@@ -61,7 +61,7 @@ export default function Nav() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 md:px-8">
-        <a href="#top" className="wide text-lg font-semibold tracking-tight">
+        <a href="#top" className="wide text-base font-semibold tracking-tight md:text-lg">
           Casa Alon
         </a>
 
@@ -98,7 +98,7 @@ export default function Nav() {
 
       {open && (
         <div id="mobile-menu" className="border-t border-ink/10 px-4 pb-6 lg:hidden">
-          <ul className="wide mt-2 text-2xl font-semibold">
+          <ul className="wide mt-2 text-xl font-semibold md:text-2xl">
             {LINKS.map((link) => (
               <li key={link.href} className="border-b border-ink/10">
                 <a href={link.href} onClick={() => setOpen(false)} className="block py-4">

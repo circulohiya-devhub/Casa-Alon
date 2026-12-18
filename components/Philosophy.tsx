@@ -23,10 +23,10 @@ export default function Philosophy() {
         </div>
 
         <div className="philo-text absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-24 text-foam md:px-8 md:pb-20">
-          <h2 id="philosophy-heading" className="wide text-balance text-5xl font-semibold tracking-tight md:text-7xl">
+          <h2 id="philosophy-heading" className="wide text-balance text-[2.1rem] font-semibold leading-tight tracking-tight md:text-7xl">
             Alon means wave.
           </h2>
-          <div className="mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-foam/90 md:text-lg">
+          <div className="mt-5 max-w-xl space-y-3 text-[14px] leading-relaxed text-foam/90 md:mt-6 md:space-y-4 md:text-lg">
             <p>
               It comes in, it goes out, and it never asks permission first. We named the house
               after it because that&rsquo;s the only rule here: let the day move the way it

@@ -20,7 +20,7 @@ export default function Amenities() {
     <section id="amenities" className="bg-tide text-foam">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 md:grid-cols-12 md:px-8 md:py-32">
         <div className="md:sticky md:top-24 md:col-span-5 md:self-start">
-          <h2 data-reveal="text" className="wide text-balance text-4xl font-semibold tracking-tight md:text-5xl">
+          <h2 data-reveal="text" className="wide text-balance text-[1.75rem] font-semibold leading-tight tracking-tight md:text-5xl">
             <Words text="On the property" />
           </h2>
           <figure className="mt-10">
@@ -41,11 +41,11 @@ export default function Amenities() {
         <ul data-active-list className="amenity-list md:col-span-6 md:col-start-7 md:pt-[22vh] md:pb-[30vh]">
           {AMENITIES.map((item) => (
             <li key={item.name} className="amenity border-t border-foam/20 py-8 last:border-b md:py-12">
-              <h3 className="wide flex items-center text-2xl font-semibold tracking-tight md:text-4xl">
-                <span aria-hidden="true" className="amenity-mark mr-4 inline-block h-[3px] w-10 shrink-0 bg-gold" />
+              <h3 className="wide flex items-center text-xl font-semibold tracking-tight md:text-4xl">
+                <span aria-hidden="true" className="amenity-mark mr-3 inline-block h-[3px] w-7 md:mr-4 md:w-10 shrink-0 bg-gold" />
                 {item.name}
               </h3>
-              <p className="mt-3 max-w-md text-foam/75 md:text-lg">{item.note}</p>
+              <p className="mt-2 max-w-md text-[14px] text-foam/75 md:mt-3 md:text-lg">{item.note}</p>
             </li>
           ))}
         </ul>

@@ -153,7 +153,7 @@ export default function HeroVideo() {
       </div>
 
       {/* Bottom bar, in the mist: pause button and the video credit. */}
-      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-7xl items-center gap-3 pb-7 pl-4 pr-20 text-sm text-ink/75 [text-shadow:none] md:px-8 md:pb-6">
+      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-7xl items-center gap-3 pb-7 pl-4 pr-20 text-[13px] text-ink/75 md:text-sm [text-shadow:none] md:px-8 md:pb-6">
         {enabled && (
           <button
             type="button"

@@ -39,8 +39,8 @@ export default function DataDeletionPage() {
         <a href="/" className="text-sm text-tide underline underline-offset-4">
           Back to Casa Alon
         </a>
-        <h1 className="wide mt-8 text-balance text-4xl font-semibold tracking-tight text-ink md:text-5xl">Delete your data</h1>
-        <p className="mt-4 text-ink/75">
+        <h1 className="wide mt-8 text-balance text-[1.9rem] font-semibold leading-tight tracking-tight text-ink md:text-5xl">Delete your data</h1>
+        <p className="mt-4 text-[15px] text-ink/75 md:text-base">
           How to remove what our AI chat assistant holds about you. See also our{" "}
           <a href="/privacy" className="underline underline-offset-4">privacy notice</a>.
         </p>
@@ -48,8 +48,8 @@ export default function DataDeletionPage() {
         <div className="mt-12 space-y-10">
           {SECTIONS.map((section) => (
             <section key={section.title}>
-              <h2 className="wide text-2xl font-semibold tracking-tight text-ink">{section.title}</h2>
-              <div className="mt-3 space-y-3 leading-relaxed text-ink/85">
+              <h2 className="wide text-xl font-semibold tracking-tight text-ink md:text-2xl">{section.title}</h2>
+              <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink/85 md:text-base">
                 {section.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}

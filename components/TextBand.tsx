@@ -32,10 +32,10 @@ export default function TextBand() {
   return (
     <section data-band aria-label="On the property" className="overflow-hidden border-y border-ink/10 bg-foam py-16 md:py-24">
       <div data-slide="-0.35" className="-ml-[120%]">
-        <Row items={ROW_ONE} className="wide text-5xl font-semibold tracking-tight text-ink md:text-8xl" />
+        <Row items={ROW_ONE} className="wide text-[2.4rem] font-semibold tracking-tight text-ink md:text-8xl" />
       </div>
       <div data-slide="0.35" className="-ml-[20%] mt-4 md:mt-6">
-        <Row items={ROW_TWO} className="font-serif text-4xl italic text-tide md:text-7xl" />
+        <Row items={ROW_TWO} className="font-serif text-[2rem] italic text-tide md:text-7xl" />
       </div>
     </section>
   );

@@ -7,10 +7,10 @@ export default function Location() {
     <section id="location" className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <h2 data-reveal="text" className="wide text-balance text-4xl font-semibold tracking-tight md:text-5xl">
+          <h2 data-reveal="text" className="wide text-balance text-[1.75rem] font-semibold leading-tight tracking-tight md:text-5xl">
             <Words text="Getting here" />
           </h2>
-          <div data-reveal="up" style={delay(200)} className="mt-8 max-w-measure space-y-4 text-lg leading-relaxed text-ink/85">
+          <div data-reveal="up" style={delay(200)} className="mt-8 max-w-measure space-y-4 text-base leading-relaxed text-ink/85 md:text-lg">
             <p>
               Casa Alon sits on the coast road outside Puerto Princesa, about twenty minutes from
               the airport and fifteen from the market by bike.
@@ -20,7 +20,7 @@ export default function Location() {
               after you book.
             </p>
           </div>
-          <dl data-reveal="up" style={delay(300)} className="mt-10 grid gap-6 border-t border-ink/15 pt-6 text-[15px] sm:grid-cols-2">
+          <dl data-reveal="up" style={delay(300)} className="mt-10 grid gap-6 border-t border-ink/15 pt-6 text-[14px] sm:grid-cols-2 md:text-[15px]">
             <div>
               <dt className="text-ink/60">Address</dt>
               <dd className="mt-1">

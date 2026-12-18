@@ -10,10 +10,10 @@ export default function Gallery() {
   return (
     <section id="gallery" className="py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 md:grid-cols-12 md:px-8">
-        <h2 data-reveal="text" className="wide text-balance text-4xl font-semibold tracking-tight md:col-span-6 md:text-6xl">
+        <h2 data-reveal="text" className="wide text-balance text-[1.75rem] font-semibold leading-tight tracking-tight md:col-span-6 md:text-6xl">
           <Words text="Around the house" />
         </h2>
-        <p data-reveal="up" style={delay(200)} className="max-w-measure text-ink/75 md:col-span-5 md:col-start-8 md:self-end">
+        <p data-reveal="up" style={delay(200)} className="max-w-measure text-[15px] text-ink/75 md:col-span-5 md:col-start-8 md:self-end md:text-base">
           Palawan&rsquo;s coast is the reason to come: turquoise water, long empty beaches, and
           mornings worth getting up for.
         </p>
@@ -25,7 +25,7 @@ export default function Gallery() {
             <Image src={PHOTOS.coast.src} alt={PHOTOS.coast.alt} fill sizes="100vw" className="object-cover" />
           </div>
         </div>
-        <figcaption className="mx-auto mt-3 max-w-7xl px-4 text-sm text-ink/70 md:px-8">
+        <figcaption className="mx-auto mt-3 max-w-7xl px-4 text-[13px] text-ink/70 md:px-8 md:text-sm">
           Alimanguan Beach, San Vicente, Palawan
         </figcaption>
       </figure>
@@ -43,7 +43,7 @@ export default function Gallery() {
               />
             </div>
           </div>
-          <figcaption data-reveal="up" className="mt-3 text-sm text-ink/70">Sunrise in El Nido, Palawan</figcaption>
+          <figcaption data-reveal="up" className="mt-3 text-[13px] text-ink/70 md:text-sm">Sunrise in El Nido, Palawan</figcaption>
         </figure>
       </div>
     </section>

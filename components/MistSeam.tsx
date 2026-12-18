@@ -8,10 +8,13 @@
 export default function MistSeam() {
   return (
     <div aria-hidden="true" className="pointer-events-none relative z-20 h-0">
+      {/* The clouds are drawn wider than the screen so they can drift; this
+          box trims them to the screen width so the page can't scroll sideways. */}
+      <div className="absolute inset-x-0 -top-3 h-[32vh] min-h-[220px] overflow-hidden">
       <svg
         viewBox="0 0 1440 400"
         preserveAspectRatio="none"
-        className="absolute -left-[5%] -top-3 h-[32vh] min-h-[220px] w-[110%]"
+        className="absolute -left-[5%] top-0 h-full w-[110%]"
       >
         <defs>
           <filter id="mist-seam-blur" x="-10%" y="-30%" width="120%" height="160%">
@@ -46,6 +49,7 @@ export default function MistSeam() {
           </g>
         </g>
       </svg>
+      </div>
     </div>
   );
 }

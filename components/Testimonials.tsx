@@ -19,14 +19,14 @@ export default function Testimonials() {
   return (
     <section className="bg-sand">
       <div className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
-        <h2 data-reveal="text" className="wide text-balance text-4xl font-semibold tracking-tight md:text-5xl">
+        <h2 data-reveal="text" className="wide text-balance text-[1.75rem] font-semibold leading-tight tracking-tight md:text-5xl">
           <Words text="From our guests" />
         </h2>
         <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-16">
           {QUOTES.map((q, i) => (
             <figure key={q.name} data-reveal="up" style={delay(i * 150)} className="border-t border-ink/20 pt-8">
               {/* Words light up one by one as the quote scrolls up the screen (ScrollMotion.tsx). */}
-              <blockquote data-scrub className="max-w-measure font-serif text-2xl leading-snug md:text-3xl">
+              <blockquote data-scrub className="max-w-measure font-serif text-xl leading-snug md:text-3xl">
                 {`\u201c${q.quote}\u201d`.split(" ").map((word, w, all) => (
                   <span key={w}>
                     <span className="scrub-word">{word}</span>
@@ -34,7 +34,7 @@ export default function Testimonials() {
                   </span>
                 ))}
               </blockquote>
-              <figcaption className="mt-6 text-sm text-ink/70">{q.name}</figcaption>
+              <figcaption className="mt-5 text-[13px] text-ink/70 md:mt-6 md:text-sm">{q.name}</figcaption>
             </figure>
           ))}
         </div>

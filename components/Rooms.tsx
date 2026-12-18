@@ -23,10 +23,10 @@ export default function Rooms() {
     <section id="stay" data-pin data-hscroll className="rooms relative">
       <div className="rooms-stage sticky top-0 flex min-h-[100svh] flex-col justify-center pb-10 pt-24 md:pb-12 md:pt-28 [@media(min-width:768px)_and_(max-height:820px)]:pb-6 [@media(min-width:768px)_and_(max-height:820px)]:pt-24">
         <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 md:grid-cols-12 md:px-8">
-          <h2 data-reveal="text" className="wide text-balance text-4xl font-semibold tracking-tight md:col-span-6 md:text-6xl [@media(min-width:768px)_and_(max-height:820px)]:text-5xl">
+          <h2 data-reveal="text" className="wide text-balance text-[1.75rem] font-semibold leading-tight tracking-tight md:col-span-6 md:text-6xl [@media(min-width:768px)_and_(max-height:820px)]:text-5xl">
             <Words text="Rooms and suites" />
           </h2>
-          <p data-reveal="up" style={delay(200)} className="max-w-measure text-ink/75 md:col-span-5 md:col-start-8 md:self-end">
+          <p data-reveal="up" style={delay(200)} className="max-w-measure text-[15px] text-ink/75 md:col-span-5 md:col-start-8 md:self-end md:text-base">
             From a room for two to a three-bedroom unit for eight. Rates depend on your dates
             and how many are staying, so ask Alon, our assistant, for live rates and availability.
           </p>
@@ -51,10 +51,10 @@ export default function Rooms() {
                 />
               </div>
               <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-ink/15 pb-3">
-                <h3 className="wide text-xl font-semibold tracking-tight">{room.name}</h3>
-                <p className="shrink-0 text-sm text-ink/70">Up to {room.maxGuests} guests</p>
+                <h3 className="wide text-lg font-semibold tracking-tight md:text-xl">{room.name}</h3>
+                <p className="shrink-0 text-[13px] text-ink/70 md:text-sm">Up to {room.maxGuests} guests</p>
               </div>
-              <p className="mt-3 max-w-measure text-[15px] leading-relaxed text-ink/80">
+              <p className="mt-3 max-w-measure text-[14px] leading-relaxed text-ink/80 md:text-[15px]">
                 {room.description}
               </p>
               <button

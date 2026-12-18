@@ -404,7 +404,7 @@ export default function WaterSection() {
       <div className="sticky top-0 h-[100svh] min-h-[560px] touch-pan-y overflow-hidden bg-[linear-gradient(to_bottom,#faf6ee_0%,#6cc4c8_14%,#2a95a1_45%,#16707d_85%,#faf6ee_100%)]">
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
         <div className="pointer-events-none absolute inset-x-0 top-[42%] px-6">
-          <p className="mx-auto max-w-4xl text-balance text-center font-serif text-[2.1rem] italic leading-[1.15] text-foam [text-shadow:0_2px_24px_rgb(10_50_56_/_0.55)] md:text-6xl">
+          <p className="mx-auto max-w-4xl text-balance text-center font-serif text-[1.65rem] italic leading-[1.2] text-foam [text-shadow:0_2px_24px_rgb(10_50_56_/_0.55)] md:text-6xl">
             {words.map((word, i) => (
               <span key={i}>
                 <span className="water-word" style={{ "--i": i, "--n": words.length } as Vars}>

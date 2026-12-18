@@ -21,8 +21,8 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 md:px-8">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="wide text-2xl font-semibold tracking-tight">Casa Alon</p>
-            <p className="mt-3 text-foam/70">Puerto Princesa, Palawan, Philippines</p>
+            <p className="wide text-xl font-semibold tracking-tight md:text-2xl">Casa Alon</p>
+            <p className="mt-3 text-[15px] text-foam/70 md:text-base">Puerto Princesa, Palawan, Philippines</p>
           </div>
           <nav aria-label="Footer" className="md:col-span-2 md:col-start-6">
             <h2 className="text-sm text-foam/60">Explore</h2>
