@@ -34,13 +34,13 @@ const SECTIONS: { title: string; body: string[] }[] = [
 
 export default function DataDeletionPage() {
   return (
-    <main className="min-h-screen bg-foam px-6 py-16 md:px-10">
+    <main className="min-h-screen bg-foam px-4 py-16 md:px-8">
       <div className="mx-auto max-w-measure">
         <a href="/" className="text-sm text-tide underline underline-offset-4">
           Back to Casa Alon
         </a>
-        <h1 className="mt-8 font-display text-4xl text-ink md:text-5xl">Delete your data</h1>
-        <p className="mt-4 text-ink/70">
+        <h1 className="wide mt-8 text-balance text-4xl font-semibold tracking-tight text-ink md:text-5xl">Delete your data</h1>
+        <p className="mt-4 text-ink/75">
           How to remove what our AI chat assistant holds about you. See also our{" "}
           <a href="/privacy" className="underline underline-offset-4">privacy notice</a>.
         </p>
@@ -48,8 +48,8 @@ export default function DataDeletionPage() {
         <div className="mt-12 space-y-10">
           {SECTIONS.map((section) => (
             <section key={section.title}>
-              <h2 className="font-display text-2xl text-tide">{section.title}</h2>
-              <div className="mt-3 space-y-3 text-ink/80">
+              <h2 className="wide text-2xl font-semibold tracking-tight text-ink">{section.title}</h2>
+              <div className="mt-3 space-y-3 leading-relaxed text-ink/85">
                 {section.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}

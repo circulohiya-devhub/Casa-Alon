@@ -1,64 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { PHOTOS, type Photo } from "./photos";
+import { ROOMS } from "./rooms-data";
+import { Words, delay } from "./Split";
 
-// The room types bookable in StayGrid (Hotelogix), so the page uses the same
-// names the chat assistant quotes. Guest limits are each room's maximum in the
-// StayGrid tariff. Rates are live and vary by date, guests and rate plan, so
-// they aren't printed here: the button asks the chat assistant instead.
-//
-// Descriptions are placeholder copy, kept to what the hotel information says
-// (bed setups, accessible and connecting Deluxe Rooms); replace them with the
-// property's real room details. Photos are placeholders too (photos.ts).
-//
-// Left out: "Regular Garage", a parking item in StayGrid rather than a room.
-
-type Room = {
-  name: string;
-  maxGuests: number;
-  description: string;
-  photo: Photo;
-};
-
-const ROOMS: Room[] = [
-  {
-    name: "Deluxe Room",
-    maxGuests: 3,
-    description:
-      "Our classic room, with one king bed or two twin beds (tell us which when you book). Accessible Deluxe Rooms on the ground floor and connecting pairs are available on request.",
-    photo: PHOTOS.deluxeRoom,
-  },
-  {
-    name: "One Bedroom",
-    maxGuests: 4,
-    description:
-      "A separate bedroom plus a living area to spread out in. Room for a couple who like space, or a small family.",
-    photo: PHOTOS.oneBedroom,
-  },
-  {
-    name: "Two Bedroom",
-    maxGuests: 6,
-    description:
-      "Two bedrooms under one door, so families and friends travelling together can share a stay without sharing a room.",
-    photo: PHOTOS.twoBedroom,
-  },
-  {
-    name: "Three Bedroom",
-    maxGuests: 8,
-    description:
-      "Our largest unit, with three bedrooms and room for the whole group to gather in between days out.",
-    photo: PHOTOS.threeBedroom,
-  },
-  {
-    name: "Penthouse Suite",
-    maxGuests: 6,
-    description:
-      "Our top-floor suite, for the trip that calls for a little more: more space, more light, and a view to come home to.",
-    photo: PHOTOS.penthouseSuite,
-  },
-];
-
+// Opens the chat with a question started, for the guest to add their dates.
 function askRate(room: string) {
   const chat = (window as unknown as { CasaAlonChat?: { ask: (text: string) => void } }).CasaAlonChat;
   if (chat) {
@@ -68,50 +14,65 @@ function askRate(room: string) {
   }
 }
 
+// The rooms, as a row of cards. With motion allowed, the section holds in
+// place while the visitor scrolls and the row slides across the screen
+// (data-pin + data-hscroll in ScrollMotion.tsx), with a gold line showing
+// how far along it is. Otherwise the row simply scrolls sideways by hand.
 export default function Rooms() {
   return (
-    <section id="stay" className="bg-foam px-6 py-24 md:px-10">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="max-w-measure font-display text-4xl text-ink md:text-5xl">
-          Rooms and suites
-        </h2>
-        <p className="mt-4 max-w-measure text-ink/70">
-          From a room for two to a three-bedroom unit for eight. Rates depend on
-          your dates and how many are staying, so ask Alon, our assistant, for
-          live rates and availability.
-        </p>
+    <section id="stay" data-pin data-hscroll className="rooms relative">
+      <div className="rooms-stage sticky top-0 flex min-h-[100svh] flex-col justify-center pb-10 pt-24 md:pb-12 md:pt-28 [@media(min-width:768px)_and_(max-height:820px)]:pb-6 [@media(min-width:768px)_and_(max-height:820px)]:pt-24">
+        <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 md:grid-cols-12 md:px-8">
+          <h2 data-reveal="text" className="wide text-balance text-4xl font-semibold tracking-tight md:col-span-6 md:text-6xl [@media(min-width:768px)_and_(max-height:820px)]:text-5xl">
+            <Words text="Rooms and suites" />
+          </h2>
+          <p data-reveal="up" style={delay(200)} className="max-w-measure text-ink/75 md:col-span-5 md:col-start-8 md:self-end">
+            From a room for two to a three-bedroom unit for eight. Rates depend on your dates
+            and how many are staying, so ask Alon, our assistant, for live rates and availability.
+          </p>
+        </div>
 
-        <div className="mt-16 space-y-16">
+        <ul data-track className="rooms-track mt-8 flex gap-5 px-4 md:mt-10 md:gap-8 md:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
           {ROOMS.map((room, i) => (
-            <div
+            // Each card fades in as it comes into view.
+            <li
               key={room.name}
-              className={`grid items-center gap-8 md:grid-cols-2 md:gap-16 ${
-                i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
-              }`}
+              data-reveal="card"
+              style={delay(i < 3 ? i * 140 : 0)}
+              className="w-[80vw] shrink-0 snap-start sm:w-[56vw] md:w-[38vw] lg:w-[31vw]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-sand">
+              <div className="relative h-[32vh] min-h-[190px] w-full overflow-hidden bg-sand md:h-[40vh] [@media(min-width:768px)_and_(max-height:820px)]:h-[30vh]">
                 <Image
                   src={room.photo.src}
                   alt={room.photo.alt}
                   fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 31vw, (min-width: 768px) 38vw, 80vw"
                   className="object-cover"
                 />
               </div>
-              <div>
-                <h3 className="font-display text-2xl text-tide md:text-3xl">{room.name}</h3>
-                <p className="mt-2 text-sm text-ink/60">Up to {room.maxGuests} guests</p>
-                <p className="mt-4 max-w-measure text-ink/80">{room.description}</p>
-                <button
-                  type="button"
-                  onClick={() => askRate(room.name)}
-                  className="mt-6 rounded-full border border-tide/30 px-5 py-2 text-sm text-tide transition-colors hover:border-tide hover:bg-tide hover:text-foam"
-                >
-                  Check live rates
-                </button>
+              <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-ink/15 pb-3">
+                <h3 className="wide text-xl font-semibold tracking-tight">{room.name}</h3>
+                <p className="shrink-0 text-sm text-ink/70">Up to {room.maxGuests} guests</p>
               </div>
-            </div>
+              <p className="mt-3 max-w-measure text-[15px] leading-relaxed text-ink/80">
+                {room.description}
+              </p>
+              <button
+                type="button"
+                onClick={() => askRate(room.name)}
+                className="mt-4 text-sm font-medium text-tide underline decoration-gold underline-offset-4 transition-colors hover:text-ink"
+              >
+                Check live rates
+              </button>
+            </li>
           ))}
+        </ul>
+
+        {/* How far along the row the visitor is. */}
+        <div aria-hidden="true" className="rooms-progress mx-auto mt-10 [@media(min-width:768px)_and_(max-height:820px)]:mt-6 w-full max-w-7xl px-4 md:px-8">
+          <div className="h-px bg-ink/15">
+            <div className="h-px origin-left bg-gold [transform:scaleX(var(--p,1))]" />
+          </div>
         </div>
       </div>
     </section>

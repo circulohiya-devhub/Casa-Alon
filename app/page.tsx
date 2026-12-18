@@ -1,31 +1,37 @@
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Philosophy from "@/components/Philosophy";
-import WaveDivider from "@/components/WaveDivider";
+import MistSeam from "@/components/MistSeam";
+import WaterSection from "@/components/WaterSection";
 import Rooms from "@/components/Rooms";
+import Philosophy from "@/components/Philosophy";
+import TextBand from "@/components/TextBand";
 import Amenities from "@/components/Amenities";
 import Gallery from "@/components/Gallery";
-import Location from "@/components/Location";
 import Testimonials from "@/components/Testimonials";
+import Location from "@/components/Location";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
+import ScrollMotion from "@/components/ScrollMotion";
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Philosophy />
-      <WaveDivider from="#EFE6D8" to="#FAF6EE" />
-      <Rooms />
-      <WaveDivider from="#FAF6EE" to="#1F3A3D" />
-      <Amenities />
-      <WaveDivider from="#1F3A3D" to="#EFE6D8" flip />
-      <Gallery />
-      <Location />
-      <WaveDivider from="#FAF6EE" to="#1F3A3D" />
-      <Testimonials />
-      <WaveDivider from="#1F3A3D" to="#EFE6D8" flip />
-      <CTA />
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <MistSeam />
+        <WaterSection />
+        <Rooms />
+        <Philosophy />
+        <TextBand />
+        <Amenities />
+        <Gallery />
+        <Testimonials />
+        <Location />
+        <CTA />
+      </main>
       <Footer />
-    </main>
+      <ScrollMotion />
+    </>
   );
 }

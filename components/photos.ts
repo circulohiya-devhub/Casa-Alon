@@ -15,12 +15,6 @@ export type Photo = {
 const unsplash = (id: string) => `https://images.unsplash.com/${id}`;
 
 export const PHOTOS = {
-  hero: {
-    src: unsplash("photo-1633416963871-182a155ab86a"),
-    alt: "Beach cottages and a pier on the shore at BM Beach, Barangay San Pedro, Puerto Princesa",
-    credit: "Michael Maga-ao",
-    page: "https://unsplash.com/photos/3qhvbUj47mQ",
-  },
   deluxeRoom: {
     src: unsplash("photo-1702255489644-392758161f1f"),
     alt: "A hotel room with a bed, an armchair and a window",
@@ -50,6 +44,12 @@ export const PHOTOS = {
     alt: "A bedroom opening onto a balcony with a view of the water",
     credit: "Antonio Araujo",
     page: "https://unsplash.com/photos/mbOoyHwNsWU",
+  },
+  breakfast: {
+    src: unsplash("photo-1696522627202-4b9a36078087"),
+    alt: "Breakfast fruit on a table on a terrace overlooking the sea at sunrise",
+    credit: "Altınay Dinç",
+    page: "https://unsplash.com/photos/8NR6riMfTGE",
   },
   pool: {
     src: unsplash("photo-1678434701613-384d4f9d7587"),

@@ -1,0 +1,28 @@
+# dependencies (installed by npm, never uploaded)
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Vercel
+.vercel/
+
+# secrets
+.env
+.env*.local
+*.pem
+
+# Python (api/)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+*.zip

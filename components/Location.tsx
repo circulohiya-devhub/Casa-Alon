@@ -1,47 +1,51 @@
+import { Words, delay } from "./Split";
+
 const MAP_QUERY = "Barangay San Pedro, Puerto Princesa, Palawan";
 
 export default function Location() {
   return (
-    <section id="location" className="bg-foam px-6 py-24 md:px-10">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:gap-20">
-        <div>
-          <h2 className="font-display text-4xl text-ink md:text-5xl">
-            Getting here
+    <section id="location" className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
+      <div className="grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <h2 data-reveal="text" className="wide text-balance text-4xl font-semibold tracking-tight md:text-5xl">
+            <Words text="Getting here" />
           </h2>
-          <div className="mt-6 max-w-measure space-y-4 text-ink/80">
+          <div data-reveal="up" style={delay(200)} className="mt-8 max-w-measure space-y-4 text-lg leading-relaxed text-ink/85">
             <p>
-              Casa Alon sits on the coast road outside Puerto Princesa,
-              about twenty minutes from the airport and fifteen from the
-              market by bike.
+              Casa Alon sits on the coast road outside Puerto Princesa, about twenty minutes from
+              the airport and fifteen from the market by bike.
             </p>
             <p>
-              We&rsquo;ll arrange an airport pickup for any arrival — just
-              send your flight details after you book.
+              We&rsquo;ll arrange an airport pickup for any arrival — just send your flight details
+              after you book.
             </p>
           </div>
-          <dl className="mt-10 grid grid-cols-2 gap-6 text-sm">
+          <dl data-reveal="up" style={delay(300)} className="mt-10 grid gap-6 border-t border-ink/15 pt-6 text-[15px] sm:grid-cols-2">
             <div>
-              <dt className="text-ink/50">Address</dt>
-              <dd className="mt-1 text-ink">
+              <dt className="text-ink/60">Address</dt>
+              <dd className="mt-1">
                 Sitio Alon, Barangay San Pedro
                 <br />
                 Puerto Princesa, Palawan
               </dd>
             </div>
             <div>
-              <dt className="text-ink/50">Check-in / check-out</dt>
-              <dd className="mt-1 text-ink">2:00 PM / 11:00 AM</dd>
+              <dt className="text-ink/60">Check-in / check-out</dt>
+              <dd className="mt-1">2:00 PM / 11:00 AM</dd>
             </div>
           </dl>
         </div>
-        {/* Google Maps embed: needs no API key. Change MAP_QUERY to move the pin. */}
-        <iframe
-          title="Map of Casa Alon's area in Puerto Princesa"
-          src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=14&output=embed`}
-          className="min-h-[320px] w-full rounded-sm border-0 bg-sand"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        {/* Google Maps embed: needs no API key. Change MAP_QUERY to move the pin.
+            It opens from the top as it scrolls up (data-expand, "Getting here" in globals.css). */}
+        <div data-expand className="map-open relative min-h-[360px] md:col-span-7">
+          <iframe
+            title="Map of Casa Alon's area in Puerto Princesa"
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=14&output=embed`}
+            className="absolute inset-0 h-full w-full border-0 bg-sand"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </div>
     </section>
   );

@@ -33,11 +33,12 @@ from zoneinfo import ZoneInfo
 from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
 from langchain.tools import tool
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.memory import InMemorySaver
 
 import _booking as booking
+import _guardrails as guard
 import _memory as memory
 import _pms as pms
 from _kb import kb
@@ -442,10 +443,23 @@ def answer(question: str, thread_id: str) -> dict:
 
     today = datetime.now(HOTEL_TIMEZONE).strftime("%A, %B %d, %Y")
     content = f"[Today is {today}, Philippine time]\n{question}"
+    history = memory.load_history(thread_id)
+
+    def finish(text: str, handoff: bool) -> dict:
+        history.append({"role": "user", "content": content})
+        history.append({"role": "assistant", "content": text})
+        memory.save_history(thread_id, history)
+        # Holds are placed by place_reservation (_booking.place_hold_now), which
+        # alerts staff itself, so no reservation is returned here.
+        return {"answer": text, "handoff": handoff, "reservation": None}
+
+    # Input rail (_guardrails.py): attempts to get around the assistant's
+    # rules are refused before the agent or any of its tools run.
+    if guard.input_blocked(question):
+        return finish(guard.BLOCKED_INPUT_REPLY, False)
 
     # Replay the stored conversation explicitly rather than relying on the
     # checkpointer to remember a previous call — see the module docstring.
-    history = memory.load_history(thread_id)
     replay = [
         HumanMessage(content=h["content"]) if h["role"] == "user" else AIMessage(content=h["content"])
         for h in history
@@ -456,14 +470,28 @@ def answer(question: str, thread_id: str) -> dict:
         {"messages": [*replay, HumanMessage(content=content)]},
         config={"configurable": {"thread_id": graph_thread_id, "guest_thread_id": thread_id}},
     )
-    text = _message_text(result["messages"][-1]).strip()
+    messages = result["messages"]
+    text = _message_text(messages[-1]).strip()
     handoff = HANDOFF_TAG in text
     text = text.replace(HANDOFF_TAG, "").strip() or ERROR_REPLY
 
-    history.append({"role": "user", "content": content})
-    history.append({"role": "assistant", "content": text})
-    memory.save_history(thread_id, history)
+    # Output rail (_guardrails.py): fact-check the reply against what the
+    # tools returned this turn, the standing instructions, what the guest
+    # said, and earlier replies. Unsupported replies are rewritten once, or
+    # replaced with a safe front-desk reply and handed off to staff.
+    if text != ERROR_REPLY:
+        this_turn = messages[len(replay) + 1:]
+        evidence = guard.Evidence(
+            tool_results=[_message_text(m) for m in this_turn if isinstance(m, ToolMessage)],
+            instructions=SYSTEM_PROMPT,
+            guest_messages=[h["content"] for h in history if h["role"] == "user"][-8:] + [content],
+            earlier_replies=[h["content"] for h in history if h["role"] == "assistant"][-6:],
+        )
+        verdict = guard.check_reply(text, evidence, question=content, thread_id=thread_id,
+                                    front_desk=FRONT_DESK, handoff_tag=HANDOFF_TAG)
+        if verdict.status in ("rewritten", "fallback"):
+            log.warning("Guardrails %s the reply for %s", verdict.status, thread_id)
+        text = verdict.text
+        handoff = handoff or verdict.handoff
 
-    # Holds are placed by place_reservation (_booking.place_hold_now), which
-    # alerts staff itself, so no reservation is returned here.
-    return {"answer": text, "handoff": handoff, "reservation": None}
+    return finish(text, handoff)

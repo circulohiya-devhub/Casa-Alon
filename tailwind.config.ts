@@ -1,10 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
@@ -16,11 +13,13 @@ const config: Config = {
         gold: "#C9962C",
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "ui-serif", "Georgia", "serif"],
-        body: ["var(--font-work-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-archivo)", "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ["var(--font-archivo)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-archivo)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-newsreader)", "ui-serif", "Georgia", "serif"],
       },
       maxWidth: {
-        measure: "68ch",
+        measure: "66ch",
       },
     },
   },

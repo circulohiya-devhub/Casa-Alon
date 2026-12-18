@@ -1,79 +1,57 @@
-import Image from "next/image";
-import Nav from "./Nav";
-import { PHOTOS } from "./photos";
+import HeroVideo from "./HeroVideo";
+import { Letters, Words, delay } from "./Split";
 
+// The header: the video fills the whole screen, and the top bar, name,
+// headline and buttons all sit on top of it.
 export default function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden bg-ink"
+      className="relative isolate flex min-h-[600px] flex-col justify-between overflow-hidden bg-tide text-foam [text-shadow:0_1px_28px_rgb(18_35_33_/_0.45)] [min-height:max(600px,100svh)]"
     >
-      {/* Header banner photo. Swap it in components/photos.ts. */}
-      <Image
-        src={PHOTOS.hero.src}
-        alt={PHOTOS.hero.alt}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
-      {/* Darkens the bottom-left, where the headline sits, and the top edge
-          behind the navigation, so text stays readable over any photo. */}
-      <div
-        className="absolute inset-0"
-        aria-hidden="true"
-        style={{
-          background:
-            "linear-gradient(to top, rgba(18,35,33,.92) 0%, rgba(18,35,33,.55) 38%, rgba(18,35,33,.10) 70%), " +
-            "linear-gradient(to bottom, rgba(18,35,33,.55) 0%, rgba(18,35,33,0) 22%), " +
-            "linear-gradient(to right, rgba(18,35,33,.45) 0%, rgba(18,35,33,0) 60%)",
-        }}
-      />
+      <HeroVideo />
 
-      {/* The one orchestrated motion on the page: a slow, continuous drift,
-          never a per-element hover/scroll trick. */}
-      <div className="absolute inset-x-0 bottom-0 h-40 overflow-hidden opacity-60">
-        <svg
-          viewBox="0 0 2400 160"
-          className="animate-drift h-full w-[200%]"
-          preserveAspectRatio="none"
-          aria-hidden="true"
+      {/* The name, set edge to edge. Its letters rise in one after another
+          when the page opens. */}
+      {/* Top padding leaves room for the top bar (about 4.6rem tall). */}
+      <div className="wordmark-box px-3 pt-[6.6rem] md:px-6 md:pt-[7.1rem]">
+        <h1
+          aria-label="Casa Alon"
+          data-reveal="text"
+          className="wordmark wide select-none whitespace-nowrap text-center font-semibold uppercase leading-[0.8] tracking-[-0.02em]"
         >
-          <path
-            d="M0,96 C150,40 300,140 450,96 C600,52 750,140 900,96 C1050,52 1200,140 1350,96 C1500,52 1650,140 1800,96 C1950,52 2100,140 2250,96 L2400,96 L2400,160 L0,160 Z M1200,96 C1350,40 1500,140 1650,96 C1800,52 1950,140 2100,96 C2250,52 2400,140 2550,96 C2700,52 2850,140 3000,96 C3150,52 3300,140 3450,96 L3600,96 L3600,160 L1200,160 Z"
-            fill="#7FA996"
-            fillOpacity="0.25"
-          />
-        </svg>
+          <Letters text="Casa Alon" />
+        </h1>
       </div>
 
-      <Nav />
-
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 pt-40 md:px-10 md:pb-28">
-        <p className="mb-5 text-sm text-seafoam">Puerto Princesa, Palawan</p>
-        <h1 className="max-w-3xl font-display text-5xl leading-[1.08] text-foam md:text-7xl">
-          Come in like the tide.
-          <br />
-          Leave when you&rsquo;re ready.
-        </h1>
-        <p className="mt-6 max-w-measure text-lg text-foam/80">
-          Casa Alon is a boutique hotel on Palawan&rsquo;s coast, built
-          around the idea that you&rsquo;re only here once — so there&rsquo;s
-          no itinerary, no rush, and nowhere you have to be.
+      {/* Bottom padding keeps the text above the mist (HeroVideo.tsx). */}
+      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 pb-28 pt-16 md:grid-cols-12 md:px-8 md:pb-36">
+        <p
+          data-reveal="text"
+          className="wide text-balance text-3xl font-semibold leading-[1.05] tracking-tight md:col-span-6 md:self-end md:text-5xl"
+        >
+          <Words text="Come in like the tide. Leave when you’re ready." delay={350} />
         </p>
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            href="#book"
-            className="rounded-full bg-gold px-7 py-3 text-sm font-medium text-ink transition-transform hover:scale-[1.03]"
-          >
-            Check availability
-          </a>
-          <a
-            href="#stay"
-            className="rounded-full border border-foam/30 px-7 py-3 text-sm text-foam transition-colors hover:border-foam"
-          >
-            See the rooms
-          </a>
+        <div className="md:col-span-5 md:col-start-8 md:self-end">
+          <p data-reveal="up" style={delay(600)} className="max-w-measure text-lg leading-relaxed text-foam/90">
+            Casa Alon is a boutique hotel on Palawan&rsquo;s coast, built around the idea
+            that you&rsquo;re only here once — so there&rsquo;s no itinerary, no rush, and
+            nowhere you have to be.
+          </p>
+          <div data-reveal="up" style={delay(750)} className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#book"
+              className="rounded-full bg-gold px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-foam"
+            >
+              Check availability
+            </a>
+            <a
+              href="#stay"
+              className="rounded-full border border-foam/60 px-6 py-3 text-sm transition-colors hover:bg-foam hover:text-ink"
+            >
+              See the rooms
+            </a>
+          </div>
         </div>
       </div>
     </section>
