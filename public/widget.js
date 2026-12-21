@@ -139,6 +139,15 @@
       font-size: 13px; color: var(--muted); padding: 0 4px;
     }
     .note a { color: var(--brand); font-weight: 600; }
+    /* Photos the assistant shows under its reply: tap one to open it full size. */
+    .photos { align-self: flex-start; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 86%; }
+    .photos.one { grid-template-columns: 1fr; }
+    .photos a { position: relative; display: block; overflow: hidden; border-radius: 12px; background: #e9e4da; }
+    .photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s ease; }
+    .photos a:hover img { transform: scale(1.04); }
+    .photos a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .photos .cap { position: absolute; inset: auto 0 0 0; padding: 16px 8px 6px; font-size: 11px; line-height: 1.3; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.62)); }
+    @media (prefers-reduced-motion: reduce) { .photos img { transition: none; } }
     .error { align-self: stretch; font-size: 13px; color: #8A2E1F; background: #FBEDE9; padding: 8px 12px; border-radius: 10px; }
 
     .typing { display: inline-flex; gap: 4px; align-items: center; }
@@ -255,8 +264,44 @@
     log.appendChild(el);
   }
 
+  // Only https photo links, at most 4, each with a caption.
+  function cleanPhotos(list) {
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter((p) => p && typeof p.url === "string" && /^https:\/\//.test(p.url))
+      .slice(0, 4)
+      .map((p) => ({ url: p.url, caption: String(p.caption || "Photo").slice(0, 120) }));
+  }
+
+  function photoGrid(photos) {
+    const grid = document.createElement("div");
+    grid.className = "photos" + (photos.length === 1 ? " one" : "");
+    for (const p of photos) {
+      const a = document.createElement("a");
+      a.href = p.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", "Open photo: " + p.caption);
+      const img = document.createElement("img");
+      img.src = p.url;
+      img.alt = p.caption;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("load", scrollDown); // photos make the chat taller once loaded
+      img.addEventListener("error", () => a.remove()); // a broken link just disappears
+      const cap = document.createElement("span");
+      cap.className = "cap";
+      cap.textContent = p.caption;
+      a.append(img, cap);
+      grid.appendChild(a);
+    }
+    log.appendChild(grid);
+  }
+
   function render(m) {
     bubble(m.role, m.text);
+    const photos = cleanPhotos(m.photos);
+    if (photos.length) photoGrid(photos);
     if (m.handoff) handoffNote();
   }
 
@@ -332,7 +377,7 @@
         );
       } else {
         const data = await res.json();
-        const botMsg = { role: "bot", text: data.answer, handoff: !!data.handoff };
+        const botMsg = { role: "bot", text: data.answer, handoff: !!data.handoff, photos: cleanPhotos(data.photos) };
         messages.push(botMsg);
         render(botMsg);
         save();

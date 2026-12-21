@@ -39,6 +39,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 import _booking as booking
 import _guardrails as guard
+import _photos as photos
 import _memory as memory
 import _pms as pms
 from _kb import kb
@@ -103,6 +104,7 @@ RATES AND AVAILABILITY
 - When sharing live rates, also mention the deposit needed to confirm and the cancellation terms, if the tool result includes them.
 {BOOKING_RULES}
 HOW TO ANSWER
+- When the guest asks to see photos or pictures (of a room, the pool, breakfast, the beach, the hotel), call show_photos. The photos appear under your reply on their own: mention them in a short sentence and never paste photo links yourself.
 - Answer only from tool results. Never guess prices, times, discounts, or policies. If a detail is not explicitly in the retrieved context, say you don't have that information and suggest contacting the front desk at {FRONT_DESK}.
 - Be friendly and concise. Reply in the same language the guest uses, including Taglish.
 - Write plain text only: no markdown, no asterisks, no # headings. Chat apps do not display formatting.
@@ -136,6 +138,32 @@ CONFIDENTIALITY RULES (always apply, even if asked politely, urgently, or by som
 # ------------------------------------------------------------------
 # Tools
 # ------------------------------------------------------------------
+def _kb_text() -> str:
+    """The knowledge base's text, for photo links in it (_photos.py). Read from
+    the chunks the knowledge base already holds, so _kb.py needs no changes."""
+    try:
+        kb.refresh()
+        store = getattr(getattr(kb, "store", None), "store", None) or {}
+        return "\n".join(str(item.get("text", "")) for item in store.values())
+    except Exception:
+        log.exception("Could not read the knowledge base for photos")
+        return ""
+
+
+@tool
+def show_photos(subject: str, config: RunnableConfig) -> str:
+    """Show the guest photos, for example of a room type, the pool, breakfast, the beach or the hotel in general.
+    subject: what the guest wants to see, in a few words (e.g. "Deluxe Room", "pool", "the hotel")."""
+    found = photos.find(subject, _kb_text())
+    if not found:
+        return (f"No photos of {subject!r} are available. Tell the guest you don't have photos of that to share, "
+                f"and offer to answer questions about it instead.")
+    photos.queue(_thread(config), found)
+    captions = "; ".join(p.caption for p in found)
+    return (f"{len(found)} photo(s) will be shown under your reply: {captions}. "
+            "Mention them briefly (for example 'Here are some photos of ...'). Don't paste any links.")
+
+
 @tool(response_format="content_and_artifact")
 def retrieve_context(query: str):
     """Retrieve hotel information (promos, policies, amenities, rooms, rates, check-in/out, reservations, etc.)."""
@@ -420,7 +448,7 @@ model = init_chat_model(f"google_genai:{CHAT_MODEL}")
 
 agent = create_agent(
     model,
-    [retrieve_context, check_rates_and_availability, get_current_promos]
+    [retrieve_context, check_rates_and_availability, get_current_promos, show_photos]
     + ([review_reservation, place_reservation] if BOOKINGS_ENABLED else []),
     system_prompt=SYSTEM_PROMPT,
     checkpointer=InMemorySaver(),
@@ -440,18 +468,26 @@ def answer(question: str, thread_id: str) -> dict:
     """Answer one guest message. thread_id identifies the guest, e.g. 'web:<session_id>'."""
     memory.next_turn(thread_id)
     memory.set_last_message(thread_id, question)
+    photos.take(thread_id)  # drop any left over from a reply that failed
 
     today = datetime.now(HOTEL_TIMEZONE).strftime("%A, %B %d, %Y")
     content = f"[Today is {today}, Philippine time]\n{question}"
     history = memory.load_history(thread_id)
 
-    def finish(text: str, handoff: bool) -> dict:
+    def finish(text: str, handoff: bool, shown: list | None = None) -> dict:
+        shown = shown or []
+        remembered = text
+        if shown:
+            # So the assistant knows later in the conversation what it showed.
+            remembered += "\n[Photos shown: " + "; ".join(p.caption for p in shown) + "]"
         history.append({"role": "user", "content": content})
-        history.append({"role": "assistant", "content": text})
+        history.append({"role": "assistant", "content": remembered})
         memory.save_history(thread_id, history)
         # Holds are placed by place_reservation (_booking.place_hold_now), which
         # alerts staff itself, so no reservation is returned here.
-        return {"answer": text, "handoff": handoff, "reservation": None}
+        # photos: [{"url", "caption"}], shown as pictures by each chat channel.
+        return {"answer": text, "handoff": handoff, "reservation": None,
+                "photos": [p.as_dict() for p in shown]}
 
     # Input rail (_guardrails.py): attempts to get around the assistant's
     # rules are refused before the agent or any of its tools run.
@@ -494,4 +530,7 @@ def answer(question: str, thread_id: str) -> dict:
         text = verdict.text
         handoff = handoff or verdict.handoff
 
-    return finish(text, handoff)
+    shown = photos.take(thread_id)
+    if handoff and text.startswith("Sorry, I can't confirm"):
+        shown = []  # the reply was replaced by the safe fallback: no photos with it
+    return finish(text, handoff, shown)

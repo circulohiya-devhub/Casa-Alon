@@ -9,7 +9,7 @@ in the hotel's Gmail account) for each new guest email:
     {"thread_id": "...", "message_id": "...", "from_name": "...", "from_email": "...",
      "subject": "...", "text": "..."}
 
-    -> {"status": "ok", "answer": "...", "handoff": false}
+    -> {"status": "ok", "answer": "...", "handoff": false, "photos": [{"url", "caption"}]}
     -> {"status": "processing"}   still working on this message: ask again later
 
 Each Gmail thread is one conversation (thread id "email:<gmail thread id>"), so
@@ -125,7 +125,8 @@ def gmail(req: EmailRequest, background: BackgroundTasks, x_email_key: str = Hea
         r.delete(busy_key)
         raise HTTPException(status_code=503, detail="The assistant is temporarily unavailable")
 
-    response = {"status": "ok", "answer": result["answer"], "handoff": result["handoff"]}
+    response = {"status": "ok", "answer": result["answer"], "handoff": result["handoff"],
+                "photos": result.get("photos", [])}  # shown as pictures in the email reply
     r.set(done_key, json.dumps(response), ex=ANSWER_CACHE_SECONDS)
     r.delete(busy_key)
     if result["handoff"]:

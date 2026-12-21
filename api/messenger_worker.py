@@ -142,6 +142,10 @@ async def work(request: Request):
         if r.set(f"casaalon:fb_disclosed:{psid}", "1", nx=True, ex=7 * 86400):
             reply = AI_NOTICE + "\n\n" + reply
         sent = fb.send_text(psid, reply)
+        if sent and result.get("photos"):
+            # Photos go after the text, as image messages (_photos.py, show_photos tool).
+            if not fb.send_photos(psid, result["photos"]):
+                log.warning("Some photos could not be sent to %s", psid)
         log.info("Reply to %s %s%s", psid, "sent" if sent else "FAILED to send (see the error above)",
                  ", handed off to staff" if result["handoff"] else "")
         r.set(done_key, "answered" if sent else "send failed", ex=DONE_SECONDS)

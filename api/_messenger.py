@@ -177,6 +177,25 @@ def send_text(psid: str, text: str) -> bool:
     return ok
 
 
+def send_photos(psid: str, photos: list[dict]) -> bool:
+    """Send photos as image messages (one per photo, after the text reply).
+    Marked like the bot's text, so their echoes aren't mistaken for staff."""
+    ok = True
+    for photo in photos[:4]:
+        url = str(photo.get("url", ""))
+        if not url.startswith("https://"):
+            continue
+        ok = _send({
+            "recipient": {"id": psid},
+            "messaging_type": "RESPONSE",
+            "message": {
+                "attachment": {"type": "image", "payload": {"url": url, "is_reusable": True}},
+                "metadata": BOT_METADATA,
+            },
+        }) and ok
+    return ok
+
+
 def guest_name(psid: str) -> str:
     """The guest's name from their Messenger profile (cached for a week)."""
     r = memory._redis()

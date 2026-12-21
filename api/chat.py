@@ -1,5 +1,5 @@
 """
-POST /api/chat   {session_id, message} -> {answer, handoff}
+POST /api/chat   {session_id, message} -> {answer, handoff, photos}
 
 Vercel auto-detects the `app` variable below as a Python serverless
 function and serves it at /api/chat (this file's path).
@@ -99,9 +99,15 @@ class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=MAX_MESSAGE_CHARS)
 
 
+class ChatPhoto(BaseModel):
+    url: str
+    caption: str
+
+
 class ChatResponse(BaseModel):
     answer: str
     handoff: bool
+    photos: list[ChatPhoto] = []  # shown as pictures under the reply (_photos.py)
 
 
 @app.post("/api/chat", response_model=ChatResponse)
